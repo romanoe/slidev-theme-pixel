@@ -44,9 +44,13 @@ const email    = computed(() => $frontmatter.email ?? '')
 const github     = computed(() => $frontmatter.github ?? '')
 const githubRepo = computed(() => github.value.split('/').filter(Boolean).pop() ?? '')
 const license  = computed(() => $frontmatter.license ?? 'https://creativecommons.org/licenses/by/4.0/')
-const date     = computed(() =>
-  new Date().toLocaleDateString('en-CH', { day: '2-digit', month: '2-digit', year: 'numeric' })
-)
+const date = computed(() => {
+  const raw = $frontmatter.date
+  const d = raw ? new Date(raw) : new Date()
+  return isNaN(d.getTime())
+    ? String(raw)
+    : d.toLocaleDateString('en-CH', { day: '2-digit', month: '2-digit', year: 'numeric' })
+})
 </script>
 
 <template>
