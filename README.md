@@ -63,6 +63,7 @@ subtitle: "Course subtitle"
 author: "Firstname Lastname"
 email: "firstname.lastname@example.com"
 github: "https://github.com/example/repo"
+date: "2026-12-01"
 logos:
   - /images/logo-a.svg
   - src: /images/logo-b.svg
@@ -78,7 +79,8 @@ Toggle dark mode with the `D` key.
 
 ### `cover`
 
-Full-bleed cover with title, subtitle, author, and logos. Fields: `title`, `subtitle`, `author`, `email`, `github`, `logos` (array of `src` strings or `{ src, height }` objects).
+Full-bleed cover with title, subtitle, author, date, and logos. Fields: `title`, `subtitle`, `author`, `email`, `github`, `date`,`logos` (array of `src` strings or `{ src, height }` objects).
+`date` should be specified in "YYYY-MM-DD" format. If not set in the frontmatter, `date`is set to today value.
 
 ---
 
